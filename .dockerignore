@@ -1,0 +1,7 @@
+.git
+.tools
+bin
+data
+reports
+*.exe
+*.test

@@ -1,0 +1,15 @@
+node_id: node5
+listen_addr: ":8080"
+grpc_addr: ":9090"
+data_dir: "data"
+replication_n: 3
+read_r: 2
+write_w: 2
+vnodes: 128
+replica_timeout_ms: 300
+nodes:
+  - id: node1 api: "http://node1:8080" grpc: "node1:9090"
+  - id: node2 api: "http://node2:8080" grpc: "node2:9090"
+  - id: node3 api: "http://node3:8080" grpc: "node3:9090"
+  - id: node4 api: "http://node4:8080" grpc: "node4:9090"
+  - id: node5 api: "http://node5:8080" grpc: "node5:9090"

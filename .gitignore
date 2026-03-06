@@ -1,0 +1,7 @@
+.tools/
+data/
+bin/
+reports/
+*.exe
+*.test
+__pycache__/
