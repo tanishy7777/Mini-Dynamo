@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package minidynamo.v1;
+
+option go_package = "minidynamo/proto/kvstorepb";
+
+service KVStore {
+  rpc Put(PutRequest) returns (PutResponse);
+  rpc Get(GetRequest) returns (GetResponse);
+  rpc Delete(DeleteRequest) returns (PutResponse);
+}
+
+service ReplicaService {
+  rpc ReplicaPut(ReplicaPutRequest) returns (ReplicaPutResponse);
+  rpc ReplicaGet(ReplicaGetRequest) returns (ReplicaGetResponse);
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message VectorClockEntry {
+  string node_id = 1;
+  uint64 counter = 2;
+}
+
+message Version {
+  string value = 1;
+  repeated VectorClockEntry clock = 2;
+  int64 timestamp_unix_nanos = 3;
+  bool tombstone = 4;
+}
+
+message PutRequest {
+  string key = 1;
+  string value = 2;
+  repeated VectorClockEntry context = 3;
+  uint32 w = 4;
+}
+
+message GetRequest {
+  string key = 1;
+  uint32 r = 2;
+}
+
+message DeleteRequest {
+  string key = 1;
+  repeated VectorClockEntry context = 2;
+  uint32 w = 3;
+}
+
+message PutResponse {
+  bool ok = 1;
+  uint32 acks = 2;
+  uint32 required = 3;
+  repeated VectorClockEntry clock = 4;
+  repeated string replicas = 5;
+  repeated string hinted_nodes = 6;
+  string error = 7;
+}
+
+message GetResponse {
+  bool ok = 1;
+  string key = 2;
+  repeated Version versions = 3;
+  uint32 acks = 4;
+  uint32 required = 5;
+  repeated string replicas = 6;
+  bool conflict = 7;
+  string error = 8;
+}
+
+message ReplicaPutRequest {
+  string key = 1;
+  repeated Version versions = 2;
+  string target_replica = 3;
+  bool hinted = 4;
+}
+
+message ReplicaPutResponse {
+  bool ok = 1;
+  string error = 2;
+}
+
+message ReplicaGetRequest {
+  string key = 1;
+}
+
+message ReplicaGetResponse {
+  bool ok = 1;
+  string key = 2;
+  repeated Version versions = 3;
+  string error = 4;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;
+  string node_id = 2;
+}
