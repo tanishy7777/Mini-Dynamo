@@ -1,0 +1,26 @@
+services:
+  node1:
+    build: .
+    container_name: minidynamo-node1
+    command: ["-config", "configs/node1.yaml"]
+    ports: ["8081:8080", "9091:9090"]
+  node2:
+    build: .
+    container_name: minidynamo-node2
+    command: ["-config", "configs/node2.yaml"]
+    ports: ["8082:8080", "9092:9090"]
+  node3:
+    build: .
+    container_name: minidynamo-node3
+    command: ["-config", "configs/node3.yaml"]
+    ports: ["8083:8080", "9093:9090"]
+  node4:
+    build: .
+    container_name: minidynamo-node4
+    command: ["-config", "configs/node4.yaml"]
+    ports: ["8084:8080", "9094:9090"]
+  node5:
+    build: .
+    container_name: minidynamo-node5
+    command: ["-config", "configs/node5.yaml"]
+    ports: ["8085:8080", "9095:9090"]
